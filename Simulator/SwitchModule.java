@@ -13,7 +13,7 @@ public class SwitchModule extends CircuitComponant {
         pins.add(outPin);
     }
 
-    @Override
+
     public List<Pin> outputPins() {
         return List.of(outPin);
     }
