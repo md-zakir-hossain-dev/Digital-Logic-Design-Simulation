@@ -8,7 +8,7 @@ public class ResistorModule extends CircuitComponant {
     public final Pin pin2;
 
     public ResistorModule(int x, int y) {
-        // Vertical span = 48px (4 * 12px = Row A to Row E)
+        
         super("Resistor", x, y, 24, 48);
         pin1 = new Pin("Terminal 1", this, width / 2, height);
         pin2 = new Pin("Terminal 2", this, width / 2, 0);
@@ -16,7 +16,7 @@ public class ResistorModule extends CircuitComponant {
         pins.add(pin2);
     }
 
-    @Override
+    
     public void rotate90() {
         rotationDeg = (rotationDeg + 90) % 360;
         int cx = x + width / 2;
@@ -24,7 +24,7 @@ public class ResistorModule extends CircuitComponant {
         boolean horizontal = (rotationDeg % 180) == 90;
 
         if (horizontal) {
-            // Horizontal span = 51px (3 * 17px = exact 3 columns apart)
+            
             width = 51;
             height = 24;
             x = cx - width / 2;
@@ -41,7 +41,7 @@ public class ResistorModule extends CircuitComponant {
                 pin2.localY = height / 2;
             }
         } else {
-            // Vertical span = 48px (4 * 12px = exact 4 rows apart)
+
             width = 24;
             height = 48;
             x = cx - width / 2;
@@ -60,7 +60,7 @@ public class ResistorModule extends CircuitComponant {
         }
     }
 
-    @Override
+    
     public void evaluate(boolean simRunning, DcPowerSupply psu) {
         if (!simRunning) return;
         if (pin1.driven && !pin2.driven) {
@@ -74,7 +74,7 @@ public class ResistorModule extends CircuitComponant {
         }
     }
 
-    @Override
+    
     public void draw(Graphics2D g, boolean selected) {
         int cx = x + width / 2;
         int cy = y + height / 2;
@@ -103,7 +103,7 @@ public class ResistorModule extends CircuitComponant {
         g2.fillRect(cx - 6, cy + 8, 12, 3);
 
         g2.dispose();
-        // ডট যেন হোল পজিশন স্পষ্ট দেখায়
+        
         g.setColor(Color.DARK_GRAY);
         g.fillOval(pin1.getX() - 2, pin1.getY() - 2, 4, 4);
         g.fillOval(pin2.getX() - 2, pin2.getY() - 2, 4, 4);
