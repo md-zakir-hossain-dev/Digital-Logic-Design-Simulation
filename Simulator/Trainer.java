@@ -8,7 +8,7 @@ import java.util.List;
 public class TrainerBoard extends CircuitComponant {
     private static final Color GOLD = new Color(225, 190, 70);
 
-    /** Switch module gulor jonno board er nijer 5V supply */
+    
     public final DcPowerSupply supply = new DcPowerSupply(0, 0);
 
     private final Pin[] ledPins = new Pin[8];
@@ -38,7 +38,7 @@ public class TrainerBoard extends CircuitComponant {
         return p;
     }
 
-    @Override
+    
     public List<Pin> outputPins() {
         List<Pin> out = new ArrayList<>(List.of(dataPins));
         out.addAll(List.of(pulsePins));
@@ -47,12 +47,12 @@ public class TrainerBoard extends CircuitComponant {
         return out;
     }
 
-    @Override
+    
     public void rotate90() {
-        // board ghorano jabe na
+        
     }
 
-    /** Switch e click porle true */
+    
     public boolean press(int mx, int my) {
         int rx = mx - x, ry = my - y;
         for (int i = 0; i < 8; i++) {
@@ -70,14 +70,14 @@ public class TrainerBoard extends CircuitComponant {
         return false;
     }
 
-    /** Pulse switch chere dile true */
+    
     public boolean release() {
         boolean was = pulse[0] || pulse[1];
         pulse[0] = pulse[1] = false;
         return was;
     }
 
-    @Override
+    
     public void evaluate(boolean simRunning, DcPowerSupply psu) {
         for (int i = 0; i < 8; i++) {
             lit[i] = simRunning && ledPins[i].getLevel() == SignalLevel.HIGH;
@@ -94,12 +94,12 @@ public class TrainerBoard extends CircuitComponant {
         p.driven = true;
     }
 
-    @Override
+    
     public void draw(Graphics2D g0, boolean selected) {
         Graphics2D g = (Graphics2D) g0.create();
         g.translate(x, y);
 
-        // kather frame ar kalo panel
+        
         g.setPaint(new GradientPaint(0, 0, new Color(176, 108, 62), width, 0, new Color(130, 72, 40)));
         g.fillRoundRect(0, 0, width, height, 18, 18);
         g.setPaint(new GradientPaint(0, 0, new Color(38, 40, 44), 0, height, new Color(18, 19, 22)));
@@ -129,7 +129,7 @@ public class TrainerBoard extends CircuitComponant {
             g.fillOval(cx - r, 470 - r, 2 * r, 2 * r);
         }
 
-        // wire lagabar socket
+        
         for (Pin p : pins) {
             g.setColor(GOLD);
             g.fillOval(p.localX - 6, p.localY - 6, 12, 12);
